@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>面談前の3つの質問｜MEQ（ミーク）</title>
+<meta name="description" content="キャリア面談の前に、年齢・希望勤務地・希望職種を教えてください。">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MEQ（ミーク）">
+<meta property="og:title" content="面談前の3つの質問｜MEQ（ミーク）">
+<meta property="og:description" content="キャリア面談の前に、年齢・希望勤務地・希望職種を教えてください。">
+<meta property="og:image" content="https://mikurin39.github.io/meq/images/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBF8F2">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/quiz.css">
+</head>
+<body data-page="soudan">
+<a class="skip" href="#main">本文へ</a>
+<main id="main" class="formpage"><div class="narrow">
+<h1>面談の前に、<br>3つだけ教えてください。</h1>
+<p class="lead">1分ほどで終わります。答えたあと、面談の日時を選ぶページに進みます。</p>
+<noscript><p><b>このページを使うには、ブラウザの JavaScript をオンにしてください。</b></p></noscript>
+<form id="hearing" method="post" novalidate>
+  <fieldset><legend><label for="age">年齢</label><em>必須</em></legend>
+    <div class="age"><input id="age" name="age" type="text" inputmode="numeric" autocomplete="off" maxlength="3" aria-describedby="ageE"><span>歳</span></div><p class="err" id="ageE" role="alert"></p></fieldset>
+  <fieldset aria-describedby="areaE"><legend>希望勤務地<em>必須</em></legend><p class="note">いくつでも選べます。</p><div class="chips"><label class="chip"><input type="checkbox" name="area" value="東京"><span>東京</span></label><label class="chip"><input type="checkbox" name="area" value="神奈川"><span>神奈川</span></label><label class="chip"><input type="checkbox" name="area" value="埼玉"><span>埼玉</span></label><label class="chip"><input type="checkbox" name="area" value="千葉"><span>千葉</span></label><label class="chip"><input type="checkbox" name="area" value="大阪"><span>大阪</span></label><label class="chip"><input type="checkbox" name="area" value="愛知"><span>愛知</span></label><label class="chip"><input type="checkbox" name="area" value="福岡"><span>福岡</span></label><label class="chip"><input type="checkbox" name="area" value="フルリモート"><span>フルリモート</span></label><label class="chip"><input type="checkbox" name="area" value="場所は問わない"><span>場所は問わない</span></label></div>
+    <label class="free">そのほかの場所<input name="areaFree" type="text" maxlength="100"></label><p class="err" id="areaE" role="alert"></p></fieldset>
+  <fieldset aria-describedby="jobE"><legend>希望職種<em>必須</em></legend><p class="note">いくつでも選べます。</p><div class="chips"><label class="chip"><input type="checkbox" name="job" value="まだ決まっていない・相談したい"><span>まだ決まっていない・相談したい</span></label><label class="chip"><input type="checkbox" name="job" value="企画・マーケティング"><span>企画・マーケティング</span></label><label class="chip"><input type="checkbox" name="job" value="営業"><span>営業</span></label><label class="chip"><input type="checkbox" name="job" value="事務・管理"><span>事務・管理</span></label><label class="chip"><input type="checkbox" name="job" value="人事・教育"><span>人事・教育</span></label><label class="chip"><input type="checkbox" name="job" value="エンジニア・データ"><span>エンジニア・データ</span></label><label class="chip"><input type="checkbox" name="job" value="デザイン・制作"><span>デザイン・制作</span></label><label class="chip"><input type="checkbox" name="job" value="接客・サービス"><span>接客・サービス</span></label><label class="chip"><input type="checkbox" name="job" value="新規事業・起業"><span>新規事業・起業</span></label></div>
+    <label class="free">そのほかの職種<input name="jobFree" type="text" maxlength="100"></label><p class="err" id="jobE" role="alert"></p></fieldset>
+  <div class="agree">
+    <h2>情報の使いみち</h2>
+    <p>面談の準備、日時の連絡、キャリア相談のために使います。見るのは、担当コーチと、MEQの運営者だけです。どのSNSからこのサイトに来たかも、一緒に送ります。</p>
+    <label class="check"><input type="checkbox" name="consent" aria-describedby="consentE" required><span><a href="privacy.html" target="_blank">プライバシーポリシー</a>を読み、この使いみちに同意します<em>必須</em></span></label><p class="err" id="consentE" role="alert"></p>
+    <label class="check" id="shareResult" hidden><input type="checkbox" name="shareResult"><span>才能診断の結果（<b id="resultName"></b>と、6タイプの点数）も、担当コーチに見せる</span></label>
+  </div>
+  <button class="btn main" type="submit" disabled>面談の日時を選ぶ</button>
+</form></div></main>
+<script src="js/config.js"></script>
+<script src="js/types.js"></script>
+<script src="js/track.js"></script>
+<script src="js/site.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/soudan.js"></script>
+</body>
+</html>
