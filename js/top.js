@@ -27,5 +27,5 @@
     if (!r[1] && !C.showDraftMarks) return "";
     return "<div><dt>" + r[0] + "</dt><dd>" + (r[1] ? e(r[1]) + (r[2] ? M.draft() : "") : M.draft("準備中")) + "</dd></div>";
   }).join("");
-  d.getElementById("price").innerHTML = e(C.priceText) + M.draft();
+  d.getElementById("price").innerHTML = e(C.priceText);
 })(window, document);
