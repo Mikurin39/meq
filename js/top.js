@@ -23,9 +23,12 @@
     ? '<div class="photo"><img src="' + e(c.photo) + '" alt="コーチの' + e(c.name) + '"></div>'
     : '<div class="ph">' + M.star + "<span>写真は準備中です</span></div>";
   d.getElementById("coachName").textContent = c.name;
-  d.getElementById("coachInfo").innerHTML = [["経歴", c.career, 1], ["保有資格", c.license], ["コーチングの特徴", c.style, 1], ["キャリア支援への思い", c.thought], ["あなたへのメッセージ", c.message]].map(function (r) {
-    if (!r[1] && !C.showDraftMarks) return "";
-    return "<div><dt>" + r[0] + "</dt><dd>" + (r[1] ? e(r[1]) + (r[2] ? M.draft() : "") : M.draft("準備中")) + "</dd></div>";
+  var br = function (t) { return e(t).replace(/\n/g, "<br>"); };
+  var cases = (c.cases || []).map(function (k) {
+    return '<li><p class="who">' + e(k.who) + '</p><p class="want">' + e(k.want) + '</p><p class="res">' + e(k.result) + "</p></li>";
+  }).join("");
+  d.getElementById("coachInfo").innerHTML = [["経歴", c.career && br(c.career)], ["保有資格", c.license && br(c.license)], ["コーチングの特徴", c.style && br(c.style)], ["キャリア支援実績", cases && '<ul class="cases">' + cases + "</ul>"], ["あなたへの思い", c.message && br(c.message)]].map(function (r) {
+    return r[1] ? "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>" : "";
   }).join("");
   d.getElementById("price").innerHTML = e(C.priceText);
 })(window, document);
