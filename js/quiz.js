@@ -30,7 +30,7 @@
       "<h1>あなたの中に眠る<br>才能は？</h1><p class=\"lead\">自然と夢中になれることや、無意識に発揮している強み。24の質問から、あなたの才能タイプを見つけます。</p>" +
       (mid ? '<button class="btn main" id="go">' + (all ? "あと少し。続きから答える" : "続きから答える（" + n + "問まで回答ずみ）") + "</button><button class=\"link\" id=\"re\">最初からやり直す</button>"
            : '<button class="btn main" id="go">診断をはじめる</button>') +
-      '<ul class="facts"><li>約3〜5分</li><li>登録なし・無料</li>' + (canSave ? "<li>途中でとじても続きから</li>" : "") + '</ul>' +
+      '<ul class="facts"><li>約3分</li><li>登録なし・無料</li>' + (canSave ? "<li>途中でとじても続きから</li>" : "") + '</ul>' +
       '<p class="note">MEQ独自の、自分を知るための診断です。科学的に検証された心理検査ではなく、仕事の向き不向きを保証するものでもありません。</p></div>', "is-intro");
     on("#go", function () { if (!mid) { st = fresh(); save(); M.track("quiz_start"); } all && st.i === Q.length - 1 ? finish() : ask(); });
     on("#re", function () { st = fresh(); save(); M.track("quiz_start"); ask(); });

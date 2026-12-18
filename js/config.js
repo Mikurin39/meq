@@ -32,11 +32,11 @@
     },
 
     /* --- 料金・対応範囲（よくある質問に出る） --- */
-    priceText: "かかりません。才能診断も、キャリア相談も、全部無料です。",
+    priceText: "かかりません。才能診断もキャリア相談も、すべて無料です。",
 
     /* --- 運営者 --- */
-    operator: "",       // 運営者名
-    contact: "",        // お問い合わせ先
+    operator: "比嘉美久梨", // 運営者名
+    contact: "meq.career@gmail.com", // お問い合わせ先
     jobLicense: ""      // 名義は株式会社ビア。番号が分かったら入れる。 有料職業紹介の許可番号。許可がある場合だけ入れる（空なら何も出ない）
   };
 })(typeof window !== "undefined" ? window : globalThis);
