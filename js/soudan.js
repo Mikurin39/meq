@@ -3,7 +3,7 @@
   var M = w.MEQ, C = M.config, f = d.getElementById("hearing"), UNDECIDED = "まだ決まっていない・相談したい";
   var get = function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   var raw = function (k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
-  var reqId = "", diag = null, q = get("meq.quiz.v1");
+  var reqId = "", diag = null, q = get("meq.quiz.v2");
   if (q && q.done && M.scoring) {
     var r = M.scoring.score(M.questions, M.types.map(function (t) { return t.id; }), q.answers || {}, q.ties || []);
     if (r.status === "done") {

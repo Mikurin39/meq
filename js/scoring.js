@@ -2,36 +2,28 @@
 (function (root) {
   root.MEQ = root.MEQ || {};
   var RULES = {
-    min: 4, max: 20,
-    lowMaxRaw: 10,   // いちばん高いタイプでもこの点以下なら「探索中」
-    flatSpreadRaw: 2,// 1位と最下位の差がこの点以下なら「探索中・複合型」
-    maxTieQuestions: 3
+    flatTopMax: 2,   // 1位が2票以下で、4つ以上のタイプが並んだら「探索中」（ばらばら）
+    maxTieQuestions: 2
   };
-  function display(raw) { return Math.round((raw - RULES.min) / (RULES.max - RULES.min) * 100); }
+  function display(count, total) { return Math.round(count / total * 100); }
 
-  /* answers: {質問id: 1〜5}、tieAnswers: [{id, pick: タイプid または "same"}] */
+  /* answers: {質問id: タイプid}、tieAnswers: [{id, pick: タイプid または "same"}] */
   function score(questions, typeIds, answers, tieAnswers) {
     tieAnswers = tieAnswers || [];
-    var missing = questions.filter(function (q) {
-      var v = answers[q.id];
-      return !(Number.isInteger(v) && v >= 1 && v <= 5);
-    }).map(function (q) { return q.id; });
+    var missing = questions.filter(function (q) { return typeIds.indexOf(answers[q.id]) < 0; }).map(function (q) { return q.id; });
     if (missing.length) return { status: "incomplete", missing: missing };
 
     var raw = {};
     typeIds.forEach(function (t) { raw[t] = 0; });
-    questions.forEach(function (q) { raw[q.type] += answers[q.id]; });
-    var ranking = typeIds.map(function (t) { return { id: t, raw: raw[t], score: display(raw[t]) }; })
+    questions.forEach(function (q) { raw[answers[q.id]]++; });
+    var ranking = typeIds.map(function (t) { return { id: t, raw: raw[t], score: display(raw[t], questions.length) }; })
       .sort(function (a, b) { return b.raw - a.raw; });
-    var top = ranking[0].raw, low = ranking[ranking.length - 1].raw;
-    var base = { ranking: ranking };
-
-    if (top <= RULES.lowMaxRaw || top - low <= RULES.flatSpreadRaw) {
-      return Object.assign(base, { status: "done", kind: "exploring",
-        reason: top <= RULES.lowMaxRaw ? "low" : "flat", main: [], sub: [] });
-    }
-
+    var top = ranking[0].raw, base = { ranking: ranking };
     var tied = ranking.filter(function (r) { return r.raw === top; }).map(function (r) { return r.id; });
+
+    if (top <= RULES.flatTopMax && tied.length >= 4) {
+      return Object.assign(base, { status: "done", kind: "exploring", reason: "flat", main: [], sub: [] });
+    }
     var main = tied;
     if (tied.length > 1) {
       var used = tieAnswers.slice(0, RULES.maxTieQuestions), votes = {}, best = 0;
@@ -41,10 +33,10 @@
       if (lead.length === 1) main = lead;
       else if (used.length < RULES.maxTieQuestions) {
         return Object.assign(base, { status: "tie", tied: tied, nextTieIndex: used.length });
-      } // 3問聞いても決まらなければ、同点のまま複合タイプ
+      } // 2問聞いても決まらなければ、同点のまま複合タイプ
     }
-    var rest = ranking.filter(function (r) { return main.indexOf(r.id) < 0; });
-    var sub = main.length > 1 ? [] : rest.filter(function (r) { return r.raw === rest[0].raw; }).map(function (r) { return r.id; });
+    var rest = ranking.filter(function (r) { return main.indexOf(r.id) < 0 && r.raw > 0; });
+    var sub = main.length > 1 || !rest.length ? [] : rest.filter(function (r) { return r.raw === rest[0].raw; }).map(function (r) { return r.id; });
     return Object.assign(base, { status: "done", kind: main.length > 1 ? "composite" : "single", main: main, sub: sub });
   }
 

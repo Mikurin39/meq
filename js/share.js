@@ -22,7 +22,7 @@
   /* view: {title, catch, sub, types:[主役のタイプ]} */
   M.drawShare = async function (view, format) {
     var S = SIZES[format], W = S.w, H = S.h, t = view.types[0], soft = view.soft || t.soft, color = view.color || t.color, ink = view.ink || t.ink;
-    try { await Promise.all([d.fonts.load("900 60px " + F, view.title), d.fonts.load("700 40px " + F, view.catch + view.sub + "私の才能タイプは無料診断"), d.fonts.load('700 80px "Outfit"', "meq")]); } catch (e) {}
+    try { await Promise.all([d.fonts.load("900 60px " + F, view.title), d.fonts.load("700 40px " + F, view.catch + view.sub + "私の強みタイプは無料診断"), d.fonts.load('700 80px "Outfit"', "meq")]); } catch (e) {}
     var imgs = await Promise.all(view.types.map(function (a) { return load(a.id); }));
     var c = d.createElement("canvas"); c.width = W; c.height = H; var x = c.getContext("2d");
     x.fillStyle = soft; x.fillRect(0, 0, W, H);
