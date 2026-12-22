@@ -246,3 +246,43 @@ dialog h2{font-size:22px}dialog p{margin:10px 0 20px}
 .final>img{inset:auto 50% 0 auto;translate:50% 0;width:max(100%,460px);max-width:none;height:auto;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
 .final .in{z-index:1;padding-bottom:clamp(230px,34vw,560px)}
 :target:focus,section:focus{outline:0}
+
+/* 条件だけで選ぶと（trap） */
+.trap{background:#fff}
+.trap-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;margin-top:36px;align-items:start}
+.trap .lead+.lead{margin-top:14px}
+.trap .quest{background:var(--lav-soft);border-radius:var(--r);padding:30px 32px}
+.trap .quest h3{font-size:21px;line-height:1.5;margin-bottom:12px;color:var(--violet)}
+.trap .quest p+p{margin-top:10px}
+@media (max-width:760px){.trap-grid{grid-template-columns:1fr;gap:28px}.trap .quest{padding:24px 22px}}
+
+/* くらべ（compare） */
+.compare{background:var(--paper)}
+.compare .lead{margin-top:14px}
+.cmp{margin-top:32px;overflow-x:auto}
+.cmp table{width:100%;min-width:640px;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden}
+.cmp th,.cmp td{padding:16px 14px;border-bottom:2px solid var(--line);text-align:left;vertical-align:top;line-height:1.6;font-size:16px}
+.cmp thead th{font-size:15px;color:var(--sub);font-weight:700;vertical-align:bottom}
+.cmp tbody th{font-weight:700;width:9.5em}
+.cmp .me{background:var(--lav-soft);color:var(--ink)}
+.cmp thead .me{background:var(--violet);color:#fff;font:700 22px/1 "Outfit",var(--font);vertical-align:middle;text-align:center}
+.cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
+.compare .note{margin-top:20px}
+.trap .src{margin-top:24px;font-size:13px;color:var(--sub)}
+.trap sup a{color:var(--violet);text-decoration:none}
+@media (max-width:760px){
+  .cmp{overflow:visible}
+  .cmp table,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;min-width:0;width:auto}
+  .cmp table{background:none}
+  .cmp thead{display:none}
+  .cmp tbody tr{background:#fff;border-radius:var(--r);overflow:hidden;margin-bottom:14px}
+  .cmp tbody th{padding:14px 16px 6px;border:0;font-size:17px}
+  .cmp tbody th{width:auto}
+  .cmp td{display:grid;grid-template-columns:8.6em 1fr;gap:10px;padding:8px 16px;border:0;font-size:15px}
+  .cmp td::before{content:attr(data-l);font-size:13px;color:var(--sub);font-weight:700;line-height:1.9}
+  .cmp td.me{order:-1;padding:12px 16px;margin:0 0 4px}
+  .cmp td.me::before{color:var(--violet);font:700 17px/1.4 "Outfit",var(--font)}
+  .cmp tbody tr{display:flex;flex-direction:column}
+  .cmp tbody tr th{order:-2}
+  .cmp tbody tr:last-child td{border:0}
+}
