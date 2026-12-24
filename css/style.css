@@ -141,6 +141,7 @@ h3{font-size:20px}
 .coach .cases .who{font-weight:700;font-size:14px;color:var(--violet);margin:0}
 .coach .cases .want{font-weight:700;margin:2px 0 4px}
 .coach .cases .res{margin:0}
+.coach .cases+.note{margin:12px 0 0}
 
 /* steps */
 .flow{background:var(--lav-mist)}
