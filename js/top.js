@@ -27,7 +27,7 @@
   var cases = (c.cases || []).map(function (k) {
     return '<li><p class="who">' + e(k.who) + '</p><p class="want">' + e(k.want) + '</p><p class="res">' + e(k.result) + "</p></li>";
   }).join("");
-  d.getElementById("coachInfo").innerHTML = [["経歴", c.career && br(c.career)], ["保有資格", c.license && br(c.license)], ["コーチングの特徴", c.style && br(c.style)], ["キャリア支援実績", cases && '<ul class="cases">' + cases + "</ul>"], ["あなたへの思い", c.message && br(c.message)]].map(function (r) {
+  d.getElementById("coachInfo").innerHTML = [["経歴", c.career && br(c.career)], ["保有資格", c.license && br(c.license)], ["コーチングの特徴", c.style && br(c.style)], ["キャリア支援実績", cases && '<ul class="cases">' + cases + '</ul><p class="note">個人の例です。同じ結果を約束するものではありません。</p>'], ["あなたへの思い", c.message && br(c.message)]].map(function (r) {
     return r[1] ? "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>" : "";
   }).join("");
   d.getElementById("price").innerHTML = e(C.priceText);

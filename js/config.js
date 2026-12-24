@@ -10,7 +10,7 @@
     lineUrl: "",        // MEQ公式LINEの友だち追加URL（例 https://lin.ee/xxxx）
     bookingUrl: "",     // 面談予約ページのURL（予約カレンダー）
     hearingEndpoint: "",// 事前ヒアリングの送信先URL（https のみ）
-    siteUrl: "https://mikurin39.github.io/meq/",        // 公開したサイトのURL（例 https://meq.example）。シェア画像とURLコピーに使う
+    siteUrl: "https://meq-career.com/",        // 公開したサイトのURL（例 https://meq.example）。シェア画像とURLコピーに使う
     instagramUrl: "",
     threadsUrl: "",
 
@@ -37,6 +37,7 @@
     /* --- 運営者 --- */
     operator: "比嘉美久梨", // 運営者名
     contact: "meq.career@gmail.com", // お問い合わせ先
+    serviceBy: "相談・職業紹介は株式会社ビアが行います。", // フッターに出る（空なら出ない）
     jobLicense: ""      // 名義は株式会社ビア。番号が分かったら入れる。 有料職業紹介の許可番号。許可がある場合だけ入れる（空なら何も出ない）
   };
 })(typeof window !== "undefined" ? window : globalThis);
