@@ -7,7 +7,7 @@
   root.MEQ = root.MEQ || {};
   root.MEQ.config = {
     /* --- リンク --- */
-    lineUrl: "",        // MEQ公式LINEの友だち追加URL（例 https://lin.ee/xxxx）
+    lineUrl: "https://s.lmes.jp/landing-qr/2013161804-HhpF3ZWI?uLand=Jv4XFh", // エルメの流入経路「HP経由」の友だち追加URL（12/24）
     bookingUrl: "",     // 面談予約ページのURL（予約カレンダー）
     hearingEndpoint: "",// 事前ヒアリングの送信先URL（https のみ）
     siteUrl: "https://meq-career.com/",        // 公開したサイトのURL（例 https://meq.example）。シェア画像とURLコピーに使う
