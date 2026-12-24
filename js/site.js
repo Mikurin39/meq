@@ -35,7 +35,7 @@
     '<p style="margin-top:12px">自分を知る。未来を選ぶ。</p></div><ul><li><a href="' + home + '#about">サービス概要</a></li><li><a href="privacy.html">プライバシーポリシー</a></li><li><a href="terms.html">利用規約</a></li>' + sns + "</ul></div>" +
     '<p class="fine">運営者：' + (C.operator ? esc(C.operator) : draft("準備中")) + "　お問い合わせ：" + (C.contact ? esc(C.contact) : draft("準備中")) +
     (C.serviceBy ? "<br>" + esc(C.serviceBy) : "") +
-    (C.jobLicense ? "　有料職業紹介事業 許可番号：" + esc(C.jobLicense) : "") +
+    (C.jobLicense ? "<br>有料職業紹介事業 許可番号：" + esc(C.jobLicense) : "") +
     "<br>強みタイプ診断は、自己理解のための独自のツールです。科学的に検証された心理検査ではなく、仕事の向き不向きを保証するものでもありません。</p><p class=\"fine\">© MEQ</p></div>";
   d.body.append(foot);
 

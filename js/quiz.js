@@ -104,14 +104,18 @@
     return { title: t.name, names: [t.name], catch: t.catch, sub: r.sub.length && r.sub.length < 3 ? "サブタイプ：" + names(r.sub, "・") : "", types: [t], lead: "私の強みタイプは", feature: t.feature };
   }
 
+  /* いちばん多く選んだタイプが外側まで届く。点線は、6タイプに均等に答えたときの位置（ほかの人の平均ではない） */
   function radar(r) {
-    var R = 100, o = ids.map(function (id, i) { var a = -Math.PI / 2 + i * Math.PI / 3; return { t: M.typeById(id), s: r.ranking.find(function (x) { return x.id === id; }).score, c: Math.cos(a), n: Math.sin(a) }; });
+    var R = 100, top = r.ranking[0].raw, avg = Q.length / ids.length, far = function (n) { return .2 + .8 * n / top; };
+    var o = ids.map(function (id, i) { var a = -Math.PI / 2 + i * Math.PI / 3, n = r.ranking.find(function (x) { return x.id === id; }).raw; return { t: M.typeById(id), k: far(n), up: n > avg, c: Math.cos(a), n: Math.sin(a) }; });
     var poly = function (f) { return o.map(function (p) { var k = R * f(p); return (p.c * k).toFixed(1) + "," + (p.n * k).toFixed(1); }).join(" "); };
-    return '<svg class="radar" viewBox="-190 -140 380 290" role="img" aria-label="' + o.map(function (p) { return p.t.name + p.s; }).join("、") + '">' +
-      [1, .75, .5, .25].map(function (f, i) { return '<polygon points="' + poly(function () { return f; }) + '" fill="' + (i % 2 ? "#F4F1FB" : "#fff") + '" stroke="#CFC7E4"/>'; }).join("") +
-      '<polygon points="' + poly(function (p) { return Math.max(p.s, 2) / 100; }) + '" fill="#5B4F86" fill-opacity=".35" stroke="#5B4F86" stroke-width="3" stroke-linejoin="round"/>' +
-      o.map(function (p) { var k = Math.max(p.s, 2); return '<circle cx="' + p.c * k + '" cy="' + p.n * k + '" r="5" fill="' + p.t.color + '" stroke="#fff" stroke-width="1.5"/>'; }).join("") +
-      o.map(function (p) { var x = p.c * 112, y = p.n * 118, an = Math.abs(p.c) < .1 ? "middle" : p.c > 0 ? "start" : "end"; return '<text x="' + x + '" y="' + (y + (p.n < -.9 ? -8 : 2)) + '" text-anchor="' + an + '">' + p.t.name + '<tspan class="n" x="' + x + '" dy="17">' + p.s + "</tspan></text>"; }).join("") + "</svg>";
+    return '<svg class="radar" viewBox="-204 -140 408 280" role="img" aria-label="あなたの答えの平均より強く出たタイプは、' + o.filter(function (p) { return p.up; }).map(function (p) { return p.t.name; }).join("、") + '">' +
+      '<polygon points="' + poly(function () { return 1; }) + '" fill="#fff" stroke="#CFC7E4"/>' +
+      '<polygon points="' + poly(function (p) { return p.k; }) + '" fill="#5B4F86" fill-opacity=".35" stroke="#5B4F86" stroke-width="3" stroke-linejoin="round"/>' +
+      '<polygon class="avg" points="' + poly(function () { return far(avg); }) + '" fill="none" stroke="#2E2A3F" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+      o.map(function (p) { return '<circle cx="' + p.c * R * p.k + '" cy="' + p.n * R * p.k + '" r="' + (p.up ? 7 : 4.5) + '" fill="' + p.t.color + '" stroke="#fff" stroke-width="1.5"/>'; }).join("") +
+      o.map(function (p) { var x = p.c * 114, y = p.n * 118, an = Math.abs(p.c) < .1 ? "middle" : p.c > 0 ? "start" : "end"; return '<text class="' + (p.up ? "up" : "") + '" x="' + x + '" y="' + (y + (p.n < -.9 ? 2 : p.n > .9 ? 8 : 4)) + '" text-anchor="' + an + '">' + p.t.name + "</text>"; }).join("") + "</svg>" +
+      '<p class="radar-key"><span><i class="you"></i>あなた</span><span><i class="mid"></i>あなたの答えの平均</span></p>';
   }
 
   function detail(t, many) {
@@ -131,7 +135,7 @@
       '<p class="catch">' + e(v.catch) + '</p><div class="who n' + v.types.length + '">' + v.types.map(function (x) { return '<img src="images/type-' + x.id + '.webp" alt="' + x.name + 'のキャラクター" width="520" height="520">'; }).join("") + "</div>" +
       "<p class=\"feature\">" + e(v.feature) + "</p>" + (v.sub ? '<p class="subtype">サブタイプ ' + r.sub.map(function (i) { return '<b class="nb">' + M.typeById(i).name + "</b>"; }).join("・") + "</p>" : "") + "</div></section>" +
       '<div class="narrow res">' +
-      '<section><h2>6つのタイプのバランス</h2>' + radar(r) + '<p class="note">数字は、8問のうち、そのタイプを選んだ割合です。能力の高さや、ほかの人との比較ではありません。仕事の向き不向きを決めるものでもないので、自分を知るヒントとして使ってください。</p></section>' +
+      '<section><h2>6つのタイプのバランス</h2>' + radar(r) + '<p class="note">点線より外に出ているところが、あなたの強みです。点線は、あなたの答えを6つのタイプに均等に分けたときの位置です。能力の高さや、ほかの人との比較ではありません。仕事の向き不向きを決めるものでもないので、自分を知るヒントとして使ってください。</p></section>' +
       (ex ? '<section><h2>' + (v.types.length === 6 ? "6つのタイプの傾向" : "いま近いタイプ") + "</h2><p>気になるタイプから開いて、読んでみてください。</p>" + v.types.map(function (x) { return '<details class="near" style="background:' + x.soft + '"><summary><span><b style="color:' + x.ink + '">' + x.name + "</b>" + e(x.catch) + '</span><span class="pm" aria-hidden="true"></span></summary><div><p>' + e(x.feature) + "</p>" + detail(x) + "</div></details>"; }).join("") + "</section>"
           : "<section>" + (main.length > 1 ? "" : "<h2>" + e(t.name) + "の力が出るとき</h2>") + main.map(function (m) { return detail(m, main.length > 1); }).join("") + "</section>") +
       '<section><h2>もっと自分を知るための質問</h2><ol class="asks">' + asks.map(function (x) { return "<li>" + e(x) + "</li>"; }).join("") + "</ol></section>" +
