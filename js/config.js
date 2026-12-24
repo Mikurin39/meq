@@ -11,6 +11,7 @@
     bookingUrl: "",     // 面談予約ページのURL（予約カレンダー）
     hearingEndpoint: "",// 事前ヒアリングの送信先URL（https のみ）
     siteUrl: "https://meq-career.com/",        // 公開したサイトのURL（例 https://meq.example）。シェア画像とURLコピーに使う
+    gaId: "G-C1ELDZ82QS", // Googleアナリティクス4の測定ID（12/24）。空なら計測しない
     instagramUrl: "",
     threadsUrl: "",
 
